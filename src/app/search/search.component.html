@@ -1,0 +1,14 @@
+<div class="container mt-4">
+  <div *ngIf="searchQuery; else noSearch" class="card">
+    <div class="card-body">
+      <h2 class="card-title">Resultados para: "{{ searchQuery }}"</h2>
+      <p class="text-muted">Aqui serão exibidos os resultados da sua busca.</p>
+    </div>
+  </div>
+  
+  <ng-template #noSearch>
+    <div class="alert alert-info">
+      Nenhum termo de busca fornecido. Tente novamente.
+    </div>
+  </ng-template>
+</div>
