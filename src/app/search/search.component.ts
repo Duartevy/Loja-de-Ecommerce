@@ -6,8 +6,7 @@ import { CommonModule } from '@angular/common';
   selector: 'app-search',
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './search.component.html',
-  styleUrl: './search.component.css'
+  templateUrl: './search.component.html'
 })
 export class SearchComponent implements OnInit {
   searchQuery: string = '';

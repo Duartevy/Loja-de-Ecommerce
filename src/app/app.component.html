@@ -1,6 +1,60 @@
 <div class="app-container">
   <app-header-component></app-header-component>
-  <main class="main-content">
+  
+  <div class="welcome-banner" style="background-image: url('assets/images/banner2.png');">
+    <div class="container">
+      <div class="row min-vh-80 align-items-center">
+        <div class="col-lg-8 col-xl-6">
+          <h1 class="display-4 fw-bold mb-4">Bem-vindo à Loja Virtual AppStore</h1>
+          <p class="lead mb-4">Encontre os melhores produtos com os melhores preços. Frete grátis em compras acima de R$ 100,00</p>
+          <div class="d-flex flex-wrap gap-3">
+            <button class="btn btn-primary btn-lg px-4 py-2">Adicionar Produto</button>
+            <button class="btn btn-outline-light btn-lg px-4 py-2">Saiba Mais</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-content py-4">
+    <div class="container">
+      <h2 class="mb-4 text-center">Nossos Produtos</h2>
+      
+      <!-- Filtros (opcional) -->
+      <div class="row mb-4">
+        <div class="col-md-6 offset-md-3">
+          <div class="input-group">
+            <input type="text" class="form-control" placeholder="Buscar produtos...">
+            <button class="btn btn-primary" type="button">
+              <i class="fas fa-search"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Lista de Produtos -->
+      <div class="row g-4">
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3" *ngFor="let product of products">
+          <app-product-card [product]="product"></app-product-card>
+        </div>
+      </div>
+      
+      <!-- Paginação (opcional) -->
+      <nav aria-label="Navegação de páginas" class="mt-5">
+        <ul class="pagination justify-content-center">
+          <li class="page-item disabled">
+            <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Anterior</a>
+          </li>
+          <li class="page-item active"><a class="page-link" href="#">1</a></li>
+          <li class="page-item"><a class="page-link" href="#">2</a></li>
+          <li class="page-item"><a class="page-link" href="#">3</a></li>
+          <li class="page-item">
+            <a class="page-link" href="#">Próximo</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    
     <router-outlet></router-outlet>
   </main>
 </div>

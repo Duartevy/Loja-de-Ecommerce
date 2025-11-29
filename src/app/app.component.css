@@ -1,0 +1,104 @@
+/* Estilos gerais */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Banner de boas-vindas */
+.welcome-banner {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: white;
+  padding: 2rem 0;
+  margin-bottom: 2rem;
+}
+
+.welcome-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 1;
+}
+
+.welcome-banner .container {
+  position: relative;
+  z-index: 2;
+}
+
+.welcome-banner h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.welcome-banner p {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Botões */
+.btn-outline-light {
+  border: 2px solid white;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-light:hover {
+  background-color: white;
+  color: #333;
+}
+
+/* Conteúdo principal */
+.main-content {
+  flex: 1;
+  padding: 2rem 0;
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+  .welcome-banner h1 {
+    font-size: 2.5rem;
+  }
+  
+  .welcome-banner p {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .welcome-banner {
+    text-align: center;
+    min-height: 60vh;
+  }
+  
+  .welcome-banner .d-flex {
+    justify-content: center;
+  }
+  
+  .welcome-banner h1 {
+    font-size: 2rem;
+  }
+  
+  .welcome-banner p {
+    font-size: 1.1rem;
+  }
+  
+  .btn-lg {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+  }
+}
