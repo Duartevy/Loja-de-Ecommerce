@@ -1,0 +1,28 @@
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>Preço</th>
+      <th>Código de Barras</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let product of products">
+      <td>{{ product.name }}</td>
+      <td>{{ formatPrice(product.price) }}</td>
+      <td>{{ product.barcode }}</td>
+      <td class="actions-cell">
+        <button class="btn btn-sm btn-primary me-2" (click)="onEdit(product.id!)">
+          <i class="fas fa-edit"></i> Editar
+        </button>
+        <button class="btn btn-sm btn-danger me-2" (click)="onDelete(product.id!)">
+          <i class="fas fa-trash"></i> Deletar
+        </button>
+        <button class="btn btn-sm btn-success" (click)="onAddToCart(product)">
+          <i class="fas fa-shopping-cart"></i> Adicionar
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
