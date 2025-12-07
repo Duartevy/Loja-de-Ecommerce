@@ -11,16 +11,18 @@
     <p class="card-text">{{ product.description || 'Descrição não disponível' }}</p>
     <h6 class="text-primary">{{ formatPrice(product.price) }}</h6>
     
-    <div class="d-flex justify-content-between mt-3">
-      <button class="btn btn-sm btn-outline-primary" title="Editar">
-        <i class="fas fa-edit"></i>
-      </button>
-      <button class="btn btn-sm btn-outline-danger" title="Deletar">
-        <i class="fas fa-trash"></i>
-      </button>
-      <button class="btn btn-sm btn-outline-success" title="Adicionar ao carrinho">
-        <i class="fas fa-shopping-cart"></i>
-      </button>
+    <div class="bg-light p-2 rounded mt-3">
+      <div class="d-flex gap-2">
+        <button class="btn btn-sm btn-outline-primary" title="Editar">
+          <i class="fas fa-edit"></i>
+        </button>
+        <button class="btn btn-sm btn-outline-danger" title="Deletar">
+          <i class="fas fa-trash"></i>
+        </button>
+        <button class="btn btn-sm btn-outline-success" title="Adicionar ao carrinho">
+          <i class="fas fa-shopping-cart"></i>
+        </button>
+      </div>
     </div>
   </div>
 </div>
