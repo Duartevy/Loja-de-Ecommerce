@@ -59,10 +59,9 @@ export class AppComponent implements OnInit {
 
   private isFormPage(): boolean {
     const url = this.router.url;
-    return url.includes('/cadastrar-produto') || url.includes('/edit');
+    return url.includes('/cadastrar-produto') || url.includes('/edit') || url.includes('/carrinho');
   }
 
-  // Expor método para o template
   public isForm(): boolean {
     return this.isFormPage();
   }

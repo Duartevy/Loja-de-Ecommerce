@@ -1,0 +1,40 @@
+.cart-item {
+  transition: all 0.3s ease;
+}
+
+.cart-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.quantity-input {
+  width: 60px;
+  text-align: center;
+}
+
+.btn-remove {
+  transition: all 0.3s ease;
+}
+
+.btn-remove:hover {
+  transform: scale(1.1);
+}
+
+.summary-card {
+  position: sticky;
+  top: 20px;
+}
+
+.empty-cart {
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .summary-card {
+    position: relative;
+    margin-top: 2rem;
+  }
+}
