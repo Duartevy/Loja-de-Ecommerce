@@ -6,10 +6,8 @@ public class CreateProductDTO {
     private String name;
     private String description;
     private BigDecimal price;
-    private String barcode;
     private String imageUrl;
     private String category;
-    private Integer rating;
 
     // Getters and Setters
     public String getName() {
@@ -36,14 +34,6 @@ public class CreateProductDTO {
         this.price = price;
     }
 
-    public String getBarcode() {
-        return barcode;
-    }
-
-    public void setBarcode(String barcode) {
-        this.barcode = barcode;
-    }
-
     public String getImageUrl() {
         return imageUrl;
     }
@@ -58,13 +48,5 @@ public class CreateProductDTO {
 
     public void setCategory(String category) {
         this.category = category;
-    }
-
-    public Integer getRating() {
-        return rating;
-    }
-
-    public void setRating(Integer rating) {
-        this.rating = rating;
     }
 }

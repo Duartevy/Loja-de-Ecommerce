@@ -37,10 +37,10 @@ public class ProductController {
         product.setName(dto.getName());
         product.setDescription(dto.getDescription());
         product.setPrice(dto.getPrice());
-        product.setBarcode(dto.getBarcode());
+        product.setBarcode("PROD-" + System.currentTimeMillis()); // Barcode automático
         product.setImageUrl(dto.getImageUrl());
         product.setCategory(dto.getCategory());
-        product.setRating(dto.getRating());
+        product.setRating(null); // Rating null por padrão
         
         Product savedProduct = productRepository.save(product);
         return ResponseEntity.ok(savedProduct);

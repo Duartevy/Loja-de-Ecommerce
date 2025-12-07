@@ -31,7 +31,6 @@ export class ProductFormComponent implements OnInit {
       name: ['', Validators.required],
       description: [''],
       price: [0, [Validators.required, Validators.min(0)]],
-      barcode: ['', Validators.required],
       imageUrl: [''],
       category: [''],
       rating: [null]
