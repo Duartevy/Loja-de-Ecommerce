@@ -37,7 +37,7 @@ public class ProductController {
         product.setName(dto.getName());
         product.setDescription(dto.getDescription());
         product.setPrice(dto.getPrice());
-        product.setBarcode("PROD-" + System.currentTimeMillis()); // Barcode automático
+        product.setBarcode("PROD-" + System.currentTimeMillis()); // código de barras automático
         product.setImageUrl(dto.getImageUrl());
         product.setCategory(dto.getCategory());
         product.setRating(null); // Rating null por padrão
@@ -47,12 +47,16 @@ public class ProductController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Product> updateProduct(@PathVariable Long id, @RequestBody Product product) {
+    public ResponseEntity<Product> updateProduct(@PathVariable Long id, @RequestBody CreateProductDTO dto) {
         return productRepository.findById(id)
                 .map(existingProduct -> {
-                    existingProduct.setName(product.getName());
-                    existingProduct.setPrice(product.getPrice());
-                    existingProduct.setBarcode(product.getBarcode());
+                    existingProduct.setName(dto.getName());
+                    existingProduct.setDescription(dto.getDescription());
+                    existingProduct.setPrice(dto.getPrice());
+                    // Não atualiza barcode para manter o original
+                    existingProduct.setImageUrl(dto.getImageUrl());
+                    existingProduct.setCategory(dto.getCategory());
+                    // Rating permanece null ou valor anterior
                     return ResponseEntity.ok(productRepository.save(existingProduct));
                 })
                 .orElse(ResponseEntity.notFound().build());
