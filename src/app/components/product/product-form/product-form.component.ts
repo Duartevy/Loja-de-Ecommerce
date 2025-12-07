@@ -62,7 +62,7 @@ export class ProductFormComponent implements OnInit {
     const product: Product = this.productForm.value;
     if (this.isEdit && this.productId) {
       this.productService.updateProduct(this.productId, product).subscribe({
-        next: () => this.router.navigate(['/products']),
+        next: () => this.router.navigate(['/home']),
         error: (error) => {
           console.error('Erro ao atualizar produto:', error);
           this.error = 'Erro ao atualizar produto: ' + (error?.error?.message || error?.message || 'Erro desconhecido');
@@ -71,7 +71,7 @@ export class ProductFormComponent implements OnInit {
       });
     } else {
       this.productService.createProduct(product).subscribe({
-        next: () => this.router.navigate(['/products']),
+        next: () => this.router.navigate(['/home']),
         error: (error) => {
           console.error('Erro ao criar produto:', error);
           this.error = 'Erro ao criar produto: ' + (error?.error?.message || error?.message || 'Erro desconhecido');

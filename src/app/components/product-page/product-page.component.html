@@ -1,0 +1,24 @@
+<div class="container py-4">
+  <div *ngIf="isLoading" class="text-center py-4">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Carregando...</span>
+    </div>
+    <p class="mt-2">Carregando produtos...</p>
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger text-center">
+    {{ error }}
+  </div>
+
+  <div *ngIf="!isLoading && !error">
+    <div *ngIf="products.length > 0" class="d-flex flex-wrap justify-content-center gap-3">
+      <div *ngFor="let product of products" style="width: 18rem;">
+        <app-product-card [product]="product"></app-product-card>
+      </div>
+    </div>
+    
+    <div *ngIf="products.length === 0" class="text-center py-5">
+      <p class="text-muted">Nenhum produto cadastrado.</p>
+    </div>
+  </div>
+</div>

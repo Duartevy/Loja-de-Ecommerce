@@ -36,7 +36,7 @@ export class ProductListComponent implements OnInit {
 
   onEdit(id: number | undefined): void {
     if (id) {
-      this.router.navigate(['/products', id, 'edit']);
+      this.router.navigate(['/home', id, 'edit']);
     }
   }
 
