@@ -17,15 +17,31 @@
   </div>
 
   <div class="d-flex flex-wrap justify-content-center gap-3">
-    <div *ngFor="let product of products" style="width: 18rem;">
-      <div class="card">
-        <img [src]="product.imageUrl || 'https://via.placeholder.com/300x200?text=Produto'" 
-             class="card-img-top" 
-             [alt]="product.name">
+    <div *ngFor="let product of products">
+      <div class="card" style="width: 18rem;">
+        <div style="height: 200px; overflow: hidden;">
+          <img [src]="product.imageUrl || 'https://picsum.photos/seed/' + product.id + '/300/200.jpg'" 
+               class="card-img-top" 
+               [alt]="product.name"
+               style="width: 100%; height: 100%; object-fit: cover;"
+               (error)="onImageError($event)">
+        </div>
         <div class="card-body">
           <h5 class="card-title">{{ product.name }}</h5>
           <p class="card-text">{{ product.description || 'Descrição não disponível' }}</p>
           <h6 class="text-primary">{{ formatPrice(product.price) }}</h6>
+          
+          <div class="d-flex justify-content-between mt-3">
+            <button class="btn btn-sm btn-outline-primary" (click)="onEdit(product.id)" title="Editar">
+              <i class="fas fa-edit"></i>
+            </button>
+            <button class="btn btn-sm btn-outline-danger" (click)="onDelete(product.id)" title="Deletar">
+              <i class="fas fa-trash"></i>
+            </button>
+            <button class="btn btn-sm btn-outline-success" (click)="onAddToCart(product)" title="Adicionar ao carrinho">
+              <i class="fas fa-shopping-cart"></i>
+            </button>
+          </div>
         </div>
       </div>
     </div>

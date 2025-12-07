@@ -29,7 +29,7 @@ export class ProductFormComponent implements OnInit {
   ngOnInit(): void {
     this.productForm = this.fb.group({
       name: ['', Validators.required],
-      description: ['', Validators.required],
+      description: [''],
       price: [0, [Validators.required, Validators.min(0)]],
       barcode: ['', Validators.required],
       imageUrl: [''],

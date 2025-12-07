@@ -35,8 +35,12 @@ public class ProductController {
     public ResponseEntity<Product> createProduct(@RequestBody CreateProductDTO dto) {
         Product product = new Product();
         product.setName(dto.getName());
+        product.setDescription(dto.getDescription());
         product.setPrice(dto.getPrice());
         product.setBarcode(dto.getBarcode());
+        product.setImageUrl(dto.getImageUrl());
+        product.setCategory(dto.getCategory());
+        product.setRating(dto.getRating());
         
         Product savedProduct = productRepository.save(product);
         return ResponseEntity.ok(savedProduct);

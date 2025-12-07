@@ -28,4 +28,9 @@ export class ProductCardComponent {
       currency: 'BRL'
     });
   }
+
+  onImageError(event: any): void {
+    // Se a imagem falhar, usa uma imagem placeholder
+    event.target.src = 'https://via.placeholder.com/300x200?text=Produto';
+  }
 }

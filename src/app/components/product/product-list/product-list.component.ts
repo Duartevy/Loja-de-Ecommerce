@@ -34,12 +34,14 @@ export class ProductListComponent implements OnInit {
     });
   }
 
-  onEdit(id: number): void {
-    this.router.navigate(['/products', id, 'edit']);
+  onEdit(id: number | undefined): void {
+    if (id) {
+      this.router.navigate(['/products', id, 'edit']);
+    }
   }
 
-  onDelete(id: number): void {
-    if (confirm('Tem certeza que deseja excluir este produto?')) {
+  onDelete(id: number | undefined): void {
+    if (id && confirm('Tem certeza que deseja excluir este produto?')) {
       this.productService.deleteProduct(id).subscribe({
         next: () => {
           this.products = this.products.filter(p => p.id !== id);
@@ -60,5 +62,10 @@ export class ProductListComponent implements OnInit {
       style: 'currency',
       currency: 'BRL'
     }).format(price);
+  }
+
+  onImageError(event: any): void {
+    // Se a imagem falhar, usa uma imagem placeholder
+    event.target.src = 'https://via.placeholder.com/300x200?text=Produto';
   }
 }
