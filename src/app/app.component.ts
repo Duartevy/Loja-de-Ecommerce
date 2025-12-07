@@ -57,6 +57,16 @@ export class AppComponent implements OnInit {
     return url === '/' || url === '' || url.startsWith('/?');
   }
 
+  private isFormPage(): boolean {
+    const url = this.router.url;
+    return url.includes('/cadastrar-produto') || url.includes('/edit');
+  }
+
+  // Expor método para o template
+  public isForm(): boolean {
+    return this.isFormPage();
+  }
+
   loadProducts(): void {
     this.isLoading = true;
     this.error = null;
