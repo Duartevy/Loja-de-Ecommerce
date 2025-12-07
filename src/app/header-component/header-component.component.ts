@@ -7,7 +7,8 @@ import { FormsModule } from '@angular/forms';
   selector: 'app-header-component',
   standalone: true,
   imports: [CommonModule, RouterModule, FormsModule],
-  templateUrl: './header-component.component.html'
+  templateUrl: './header-component.component.html',
+  styleUrls: ['./header-component.component.css']
 })
 export class HeaderComponentComponent {
   // Contador de itens no carrinho
