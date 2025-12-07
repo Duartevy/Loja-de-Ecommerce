@@ -1,15 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
-interface Product {
-  id: number;
-  name: string;
-  description: string;
-  price: number;
-  imageUrl: string;
-  category?: string;
-  rating?: number;
-}
+import { Product } from '../models/product.model';
 
 @Component({
   selector: 'app-product-card',
@@ -24,7 +15,7 @@ export class ProductCardComponent {
     name: '',
     description: '',
     price: 0,
-    imageUrl: ''
+    barcode: ''
   };
 
   getRatingStars(rating: number = 0): number[] {

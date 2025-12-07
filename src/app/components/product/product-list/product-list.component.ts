@@ -54,4 +54,11 @@ export class ProductListComponent implements OnInit {
   onAddToCart(product: Product): void {
     // Lógica para adicionar ao carrinho
   }
+
+  formatPrice(price: number): string {
+    return new Intl.NumberFormat('pt-BR', {
+      style: 'currency',
+      currency: 'BRL'
+    }).format(price);
+  }
 }
