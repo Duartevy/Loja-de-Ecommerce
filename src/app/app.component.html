@@ -45,13 +45,6 @@
       </div>
 
       <div *ngIf="!isLoading && !error" class="row">
-        <div *ngIf="products.length === 0" class="col-12 text-center py-5">
-          <p class="text-muted">Nenhum produto cadastrado ainda.</p>
-          <a routerLink="/products/cadastrar-produto" class="btn btn-primary">
-            <i class="fas fa-plus"></i> Cadastrar primeiro produto
-          </a>
-        </div>
-        
         <div *ngIf="products.length > 0" class="col-12">
           <div class="d-flex flex-wrap justify-content-center gap-3">
             <div *ngFor="let product of products" style="width: 18rem;">
