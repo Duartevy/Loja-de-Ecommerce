@@ -1,0 +1,24 @@
+<footer class="bg-dark text-white py-4 mt-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6">
+        <h5 class="mb-3">AppStore</h5>
+        <p class="small mb-0">
+          © {{ currentYear }} - Todos os direitos reservados.
+        </p>
+      </div>
+      
+      <div class="col-md-6 text-md-end">
+        <div class="d-flex gap-3 justify-content-md-end align-items-center">
+          <a *ngFor="let link of socialLinks" 
+             [href]="link.url" 
+             class="text-white text-decoration-none"
+             target="_blank"
+             rel="noopener noreferrer">
+            <i class="{{ link.icon }} fa-lg"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

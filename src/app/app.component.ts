@@ -3,6 +3,7 @@ import { RouterOutlet, RouterModule, Router, NavigationEnd } from '@angular/rout
 import { filter } from 'rxjs/operators';
 import { HeaderComponentComponent } from './header-component/header-component.component';
 import { ProductCardComponent } from './product-card/product-card.component';
+import { FooterComponent } from './components/footer/footer.component';
 import { CommonModule } from '@angular/common';
 import { ProductService } from './services/product.service';
 import { Product } from './models/product.model';
@@ -15,7 +16,8 @@ import { Product } from './models/product.model';
     RouterOutlet,
     RouterModule,
     HeaderComponentComponent,
-    ProductCardComponent
+    ProductCardComponent,
+    FooterComponent
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
