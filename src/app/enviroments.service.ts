@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
   providedIn: 'root'
 })
 export class EnviromentsService {
-  readonly apiUrl = 'http://localhost:8080/api'; // URL para desenvolvimento
+  readonly apiUrl = 'http://localhost:8080'; // URL do backend local
 
   getApiUrl(): string {
     return this.apiUrl;

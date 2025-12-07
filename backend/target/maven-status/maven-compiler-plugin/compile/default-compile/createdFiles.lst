@@ -1,0 +1,5 @@
+com\example\lojabackend\repository\ProductRepository.class
+com\example\lojabackend\dto\CreateProductDTO.class
+com\example\lojabackend\model\Product.class
+com\example\lojabackend\controller\ProductController.class
+com\example\lojabackend\LojaBackendApplication.class
