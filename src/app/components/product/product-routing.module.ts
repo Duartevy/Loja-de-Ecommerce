@@ -5,7 +5,7 @@ import { ProductFormComponent } from './product-form/product-form.component';
 
 const routes: Routes = [
   { path: '', component: ProductListComponent },
-  { path: 'new', component: ProductFormComponent },
+  { path: 'cadastrar-produto', component: ProductFormComponent },
   { path: ':id/edit', component: ProductFormComponent }
 ];
 
