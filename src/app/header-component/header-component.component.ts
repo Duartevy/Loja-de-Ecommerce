@@ -1,7 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { CartService } from '../services/cart-service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-header-component',
@@ -10,46 +12,25 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './header-component.component.html',
   styleUrls: ['./header-component.component.css']
 })
-export class HeaderComponentComponent implements OnInit {
+export class HeaderComponentComponent implements OnInit, OnDestroy {
   // Contador de itens no carrinho
   cartItemCount: number = 0;
   searchQuery: string = '';
+  private cartSubscription!: Subscription;
   
+  constructor(private router: Router, private cartService: CartService) {}
+
   ngOnInit() {
-    this.updateCartCount();
-    
-    // Ouvir mudanças no carrinho
-    window.addEventListener('storage', () => {
-      this.updateCartCount();
+    this.cartSubscription = this.cartService.getCartItems().subscribe(() => {
+      this.cartItemCount = this.cartService.getTotalItems();
     });
-    
-    // Ouvir mudanças na mesma aba
-    window.addEventListener('cart-updated', () => {
-      this.updateCartCount();
-    });
-  }
-  
-  private updateCartCount(): void {
-    const savedCart = localStorage.getItem('shopping_cart');
-    if (savedCart) {
-      const cart = JSON.parse(savedCart);
-      this.cartItemCount = cart.reduce((total: number, item: any) => total + item.quantity, 0);
-    } else {
-      this.cartItemCount = 0;
-    }
-  }
-  
-  // Simulando adição de itens ao carrinho
-  addToCart() {
-    this.cartItemCount++;
-  }
-  
-  // Método para limpar o carrinho
-  clearCart() {
-    this.cartItemCount = 0;
   }
 
-  constructor(private router: Router) {}
+  ngOnDestroy(): void {
+    if (this.cartSubscription) {
+      this.cartSubscription.unsubscribe();
+    }
+  }
 
   goToCart(): void {
     this.router.navigate(['/carrinho']);

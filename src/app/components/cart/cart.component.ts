@@ -1,9 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { CartItem } from '../../models/cart-item.model';
 import { DialogService } from '../../services/dialog.service';
 import { NotificationService } from '../../services/notification.service';
+import { CartService } from '../../services/cart-service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-cart',
@@ -12,58 +14,33 @@ import { NotificationService } from '../../services/notification.service';
   templateUrl: './cart.component.html',
   styleUrls: ['./cart.component.css']
 })
-export class CartComponent implements OnInit {
+export class CartComponent implements OnInit, OnDestroy {
   cartItems: CartItem[] = [];
   subtotal: number = 0;
+  private cartSubscription!: Subscription;
 
-  constructor(private router: Router, private dialogService: DialogService, private notificationService: NotificationService) {}
+  constructor(
+    private router: Router, 
+    private dialogService: DialogService, 
+    private notificationService: NotificationService,
+    private cartService: CartService
+  ) {}
 
   ngOnInit(): void {
-    this.loadCart();
-    this.calculateSubtotal();
-    
-    // Ouvir mudanças no localStorage
-    window.addEventListener('storage', () => {
-      this.loadCart();
-      this.calculateSubtotal();
-    });
-    
-    // Ouvir mudanças na mesma aba
-    window.addEventListener('cart-updated', () => {
-      this.loadCart();
-      this.calculateSubtotal();
+    this.cartSubscription = this.cartService.getCartItems().subscribe(items => {
+      this.cartItems = items;
+      this.subtotal = this.cartService.getTotalPrice();
     });
   }
 
-  loadCart(): void {
-    const savedCart = localStorage.getItem('shopping_cart');
-    if (savedCart) {
-      this.cartItems = JSON.parse(savedCart);
+  ngOnDestroy(): void {
+    if (this.cartSubscription) {
+      this.cartSubscription.unsubscribe();
     }
-  }
-
-  saveCart(): void {
-    localStorage.setItem('shopping_cart', JSON.stringify(this.cartItems));
-    
-    // Disparar evento para notificar outras abas/componentes
-    window.dispatchEvent(new Event('cart-updated'));
-  }
-
-  calculateSubtotal(): void {
-    this.subtotal = this.cartItems.reduce((total, item) => {
-      return total + (item.product.price * item.quantity);
-    }, 0);
   }
 
   updateQuantity(productId: number, newQuantity: number): void {
-    if (newQuantity <= 0) return;
-    
-    const item = this.cartItems.find(item => item.product.id === productId);
-    if (item) {
-      item.quantity = newQuantity;
-      this.saveCart();
-      this.calculateSubtotal();
-    }
+    this.cartService.updateQuantity(productId, newQuantity);
   }
 
   async removeItem(productId: number): Promise<void> {
@@ -74,10 +51,7 @@ export class CartComponent implements OnInit {
       const result = await this.dialogService.confirmDelete(item.product.name);
       
       if (result.confirmed) {
-        this.cartItems = this.cartItems.filter(item => item.product.id !== productId);
-        this.saveCart();
-        this.calculateSubtotal();
-        
+        this.cartService.removeFromCart(productId);
         this.notificationService.success(`${item.product.name} removido do carrinho!`);
       }
     } catch (error) {
@@ -87,9 +61,7 @@ export class CartComponent implements OnInit {
   }
 
   clearCart(): void {
-    this.cartItems = [];
-    this.saveCart();
-    this.calculateSubtotal();
+    this.cartService.clearCart();
   }
 
   formatPrice(price: number): string {

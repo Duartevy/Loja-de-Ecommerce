@@ -2,6 +2,7 @@ import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { NotificationService } from '../services/notification.service';
+import { CartService } from '../services/cart-service';
 import { Product } from '../models/product.model';
 
 @Component({
@@ -20,7 +21,11 @@ export class ProductCardComponent {
     barcode: ''
   };
 
-  constructor(private router: Router, private notificationService: NotificationService) {}
+  constructor(
+    private router: Router, 
+    private notificationService: NotificationService,
+    private cartService: CartService
+  ) {}
 
   getRatingStars(rating: number = 0): number[] {
     return Array(5).fill(0).map((_, i) => i < rating ? 1 : 0);
@@ -44,25 +49,7 @@ export class ProductCardComponent {
   }
 
   addToCart(): void {
-    const cartItem = {
-      product: this.product,
-      quantity: 1
-    };
-
-    const existingCart = localStorage.getItem('shopping_cart');
-    let cart = existingCart ? JSON.parse(existingCart) : [];
-    
-    const existingItem = cart.find((item: any) => item.product.id === cartItem.product.id);
-    if (existingItem) {
-      existingItem.quantity += 1;
-    } else {
-      cart.push(cartItem);
-    }
-
-    localStorage.setItem('shopping_cart', JSON.stringify(cart));
-    
-    window.dispatchEvent(new Event('cart-updated'));
-    
+    this.cartService.addToCart(this.product, 1);
     this.notificationService.success('Produto adicionado ao carrinho!');
   }
 }
