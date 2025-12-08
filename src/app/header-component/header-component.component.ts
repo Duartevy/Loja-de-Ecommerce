@@ -27,6 +27,10 @@ export class HeaderComponentComponent {
 
   constructor(private router: Router) {}
 
+  goToCart(): void {
+    this.router.navigate(['/carrinho']);
+  }
+
   onSearch(event: Event) {
     event.preventDefault();
     if (this.searchQuery.trim()) {
