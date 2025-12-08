@@ -64,8 +64,8 @@ export class ProductListComponent implements OnInit {
     }).format(price);
   }
 
-  onImageError(event: any): void {
-    // Se a imagem falhar, usa uma imagem placeholder
-    event.target.src = 'https://via.placeholder.com/300x200?text=Produto';
+  onImageError(event: Event): void {
+    const target = event.target as HTMLImageElement;
+    target.src = 'https://via.placeholder.com/300x200?text=Produto';
   }
 }

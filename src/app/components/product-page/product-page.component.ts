@@ -31,7 +31,7 @@ export class ProductPageComponent implements OnInit {
         this.products = data;
         this.isLoading = false;
       },
-      error: (error: any) => {
+      error: (error: Error) => {
         this.error = 'Não foi possível carregar os produtos. Tente novamente mais tarde.';
         this.isLoading = false;
       }
