@@ -38,6 +38,12 @@ export class ProductCardComponent {
     event.target.src = 'https://via.placeholder.com/300x200?text=Produto';
   }
 
+  editProduct(): void {
+    if (this.product.id) {
+      this.router.navigate(['/edit', this.product.id]);
+    }
+  }
+
   addToCart(): void {
     // Implementação simples usando localStorage enquanto o CartService não está disponível
     const cartItem = {
