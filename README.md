@@ -90,15 +90,15 @@ Backend disponível em:
 ## 📸 Imagens do projeto
 
 ### Página Inicial
-![Home 1](docs/images/home1.png)
-![Home 2](docs/images/home2.png)
+<img width="1919" height="871" alt="home1" src="https://github.com/user-attachments/assets/60d90e6a-c8f7-45d4-9d4e-82c4684b163b" />
+<img width="1911" height="870" alt="home2" src="https://github.com/user-attachments/assets/a5a290e6-8164-4103-94c3-507c925cbc49" />
 
 ### Gestão de Produtos
-![Cadastro de Produto](docs/images/cadastro-produto.png)
-![Editar Produto](docs/images/editar-produto.png)
+<img width="1902" height="873" alt="cadastro-produto" src="https://github.com/user-attachments/assets/3528c012-2887-479b-b81e-1f0877512e65" />
+<img width="1519" height="827" alt="editar-produto" src="https://github.com/user-attachments/assets/bb03f1a5-c630-47a5-8821-ede59ec09243" />
 
 ### Carrinho de Compras
-![Carrinho](docs/images/carrinho.png) 
+<img width="1918" height="872" alt="carrinho" src="https://github.com/user-attachments/assets/6db3d9be-2128-4b5f-be5f-b02284b29e92" />
 
 
 ## 🛠 Estrutura e Funcionalidades
