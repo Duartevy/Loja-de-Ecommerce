@@ -18,6 +18,10 @@ yarn-error.log
 .c9/
 *.launch
 .settings/
+
+# Documentação
+docs/images/
+README.md
 *.sublime-workspace
 
 # Visual Studio Code
