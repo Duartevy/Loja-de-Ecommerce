@@ -3,66 +3,47 @@
 Aplicação de e-commerce desenvolvida em Angular 18 com CRUD de produtos, carrinho de compras persistente e layout responsivo.
 O backend foi implementado por mim utilizando Spring Boot 3.2.0.
 
-*🚀 Tecnologias Utilizadas*
+## 🚀 Tecnologias Utilizadas
 
-## Frontend
-Angular CLI 18.2.21
-TypeScript 5
-Bootstrap 5
-RxJS
-LocalStorage (persistência do carrinho)
+*Frontend*
+- Angular CLI 18.2.21
+- TypeScript 5
+- Bootstrap 5
+- RxJS
+- LocalStorage (persistência do carrinho)
 
-## Backend
-Spring Boot 3.2.0
-Java 17
-Maven
+*Backend*
+- Spring Boot 3.2.0
+- Java 17
+- Maven
+
+##📌 Funcionalidades*
+
+*✅ CRUD de Produtos*
+- Listagem em cards e tabela
+- Cadastro, edição e exclusão
+- Formulários com validações (Reactive Forms)
+- Preço formatado em BRL
 
 
-*📌 Funcionalidades*
+*🛒 Carrinho de Compras*
+- Adicionar produtos
+- Alterar quantidade (+ / –)
+- Impede duplicidade (incrementa mesma unidade)
+- Total calculado dinamicamente
+- Persistência no localStorage
+- Remover itens individualmente
 
-## ✅ CRUD de Produtos
-Listagem em cards e tabela
-Cadastro, edição e exclusão
-Formulários com validações (Reactive Forms)
-Preço formatado em BRL
-
-
-## 🛒 Carrinho de Compras
-Adicionar produtos
-Alterar quantidade (+ / –)
-Impede duplicidade (incrementa mesma unidade)
-Total calculado dinamicamente
-Persistência no localStorage
-Remover itens individualmente
-
-## 🧭 Navegação
-Página inicial
-Listagem de produtos
-Formulários de cadastro/edição
-Carrinho com resumo do pedido
-Contador no Header atualizando automaticamente
-
-## 📂 Estrutura Resumida
-src/app/
-  components/
-    product/
-      product-list/
-      product-form/
-      product-table/
-    cart/
-    product-card/
-    header-component/
-  services/
-    product.service.ts
-    cart.service.ts
-  models/
-    product.model.ts
-    cart-item.model.ts
-  app.routes.ts
+*🧭 Navegação*
+- Página inicial
+- Listagem de produtos
+- Formulários de cadastro/edição
+- Carrinho com resumo do pedido
+- Contador no Header atualizando automaticamente
 
 
 ## ▶️ Como Rodar o Projeto
-1. Clone o repositório
+## 1. Clone o repositório
 
 git clone <https://github.com/Duartevy/Loja-de-Ecommerce.git>
 
@@ -70,16 +51,16 @@ Entre na pasta do projeto:
 cd projeto-front-produtos/projeto-front-produtos
 
 
-2. Instale as dependências 
+## 2. Instale as dependências 
 npm install
 
-3. Inicie o front end
+## 3. Inicie o front end
 ng serve ou ng s 
 
 Acesse em:
 👉 http://localhost:4200/
 
-4. Inicie o backend (Spring Boot)
+## 4. Inicie o backend (Spring Boot)
 mvn clean install
 mvn spring-boot:run
 
@@ -100,12 +81,8 @@ Backend disponível em:
 ### Carrinho de Compras
 <img width="1918" height="872" alt="carrinho" src="https://github.com/user-attachments/assets/6db3d9be-2128-4b5f-be5f-b02284b29e92" />
 
-
 ## 🛠 Estrutura e Funcionalidades
-
-## 📁 Estrutura de Serviços
-
-### `src/app/services/`
+*`src/app/services/`*
 - **`api.service.ts`**: Serviço base para chamadas HTTP à API
 - **`product.service.ts`**: Gerencia operações de produtos
 - **`notification.service.ts`**: Gerencia notificações do sistema
@@ -113,7 +90,6 @@ Backend disponível em:
 - **`enviroments.service.ts`**: Configurações de ambiente
 
 ## 🎯 Componentes
-
 - **ProductForm**: 
   - Validação de formulário
   - Feedback visual para sucesso/erro
@@ -149,6 +125,24 @@ Backend disponível em:
   - Configuração das rotas
   - Layout principal
   - Barra de navegação
+
+## 📂 Estrutura Resumida
+src/app/
+  components/
+    product/
+      product-list/
+      product-form/
+      product-table/
+    cart/
+    product-card/
+    header-component/
+  services/
+    product.service.ts
+    cart.service.ts
+  models/
+    product.model.ts
+    cart-item.model.ts
+  app.routes.ts
 
 ## 📑 Observações do Projeto
 
