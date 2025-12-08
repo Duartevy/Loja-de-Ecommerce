@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { CartItem } from '../../models/cart-item.model';
+import { DialogService } from '../../services/dialog.service';
+import { NotificationService } from '../../services/notification.service';
 
 @Component({
   selector: 'app-cart',
@@ -14,7 +16,7 @@ export class CartComponent implements OnInit {
   cartItems: CartItem[] = [];
   subtotal: number = 0;
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private dialogService: DialogService, private notificationService: NotificationService) {}
 
   ngOnInit(): void {
     this.loadCart();
@@ -64,10 +66,24 @@ export class CartComponent implements OnInit {
     }
   }
 
-  removeItem(productId: number): void {
-    this.cartItems = this.cartItems.filter(item => item.product.id !== productId);
-    this.saveCart();
-    this.calculateSubtotal();
+  async removeItem(productId: number): Promise<void> {
+    const item = this.cartItems.find(item => item.product.id === productId);
+    if (!item) return;
+    
+    try {
+      const result = await this.dialogService.confirmDelete(item.product.name);
+      
+      if (result.confirmed) {
+        this.cartItems = this.cartItems.filter(item => item.product.id !== productId);
+        this.saveCart();
+        this.calculateSubtotal();
+        
+        this.notificationService.success(`${item.product.name} removido do carrinho!`);
+      }
+    } catch (error) {
+      console.error('Erro ao remover item:', error);
+      this.notificationService.error('Erro ao remover item do carrinho');
+    }
   }
 
   clearCart(): void {

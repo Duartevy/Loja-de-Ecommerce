@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { NotificationService } from '../services/notification.service';
 import { Product } from '../models/product.model';
 
 @Component({
@@ -19,7 +20,7 @@ export class ProductCardComponent {
     barcode: ''
   };
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private notificationService: NotificationService) {}
 
   getRatingStars(rating: number = 0): number[] {
     return Array(5).fill(0).map((_, i) => i < rating ? 1 : 0);
@@ -59,7 +60,7 @@ export class ProductCardComponent {
     // Disparar evento para notificar outras abas/componentes
     window.dispatchEvent(new Event('cart-updated'));
     
-    // Mostrar feedback visual
-    alert('Produto adicionado ao carrinho!');
+    // Mostrar notificação moderna
+    this.notificationService.success('Produto adicionado ao carrinho!');
   }
 }

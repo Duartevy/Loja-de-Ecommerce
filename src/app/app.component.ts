@@ -4,6 +4,8 @@ import { filter } from 'rxjs/operators';
 import { HeaderComponentComponent } from './header-component/header-component.component';
 import { ProductCardComponent } from './product-card/product-card.component';
 import { FooterComponent } from './components/footer/footer.component';
+import { NotificationComponent } from './components/notification/notification.component';
+import { DialogComponent } from './components/dialog/dialog.component';
 import { CommonModule } from '@angular/common';
 import { ProductService } from './services/product.service';
 import { Product } from './models/product.model';
@@ -17,7 +19,9 @@ import { Product } from './models/product.model';
     RouterModule,
     HeaderComponentComponent,
     ProductCardComponent,
-    FooterComponent
+    FooterComponent,
+    NotificationComponent,
+    DialogComponent
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'

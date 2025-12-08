@@ -1,0 +1,23 @@
+<div class="dialog-backdrop" [class.visible]="isVisible" (click)="onBackdropClick($event)">
+  <div class="dialog-modal" [class.visible]="isVisible" [ngClass]="getDialogClass()">
+    <div class="dialog-header">
+      <div class="dialog-title">
+        <i [class]="getIcon()" class="dialog-icon"></i>
+        <h5>{{ currentDialog?.title }}</h5>
+      </div>
+    </div>
+    
+    <div class="dialog-body">
+      <p>{{ currentDialog?.message }}</p>
+    </div>
+    
+    <div class="dialog-footer">
+      <button class="btn btn-secondary btn-cancel" (click)="onCancel()">
+        {{ currentDialog?.cancelText || 'Cancelar' }}
+      </button>
+      <button class="btn" [ngClass]="getConfirmButtonClass()" (click)="onConfirm()">
+        {{ currentDialog?.confirmText || 'Confirmar' }}
+      </button>
+    </div>
+  </div>
+</div>
