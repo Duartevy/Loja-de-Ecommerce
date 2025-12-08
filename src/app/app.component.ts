@@ -70,6 +70,11 @@ export class AppComponent implements OnInit {
     this.router.navigate(['/produtos']);
   }
 
+  public isCartPage(): boolean {
+    const url = this.router.url;
+    return url.includes('/carrinho');
+  }
+
   public isForm(): boolean {
     return this.isFormPage();
   }

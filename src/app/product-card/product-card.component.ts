@@ -34,7 +34,6 @@ export class ProductCardComponent {
   }
 
   onImageError(event: any): void {
-    // Se a imagem falhar, usa uma imagem placeholder
     event.target.src = 'https://via.placeholder.com/300x200?text=Produto';
   }
 
@@ -45,7 +44,6 @@ export class ProductCardComponent {
   }
 
   addToCart(): void {
-    // Implementação simples usando localStorage enquanto o CartService não está disponível
     const cartItem = {
       product: this.product,
       quantity: 1
@@ -63,10 +61,8 @@ export class ProductCardComponent {
 
     localStorage.setItem('shopping_cart', JSON.stringify(cart));
     
-    // Disparar evento para notificar outras abas/componentes
     window.dispatchEvent(new Event('cart-updated'));
     
-    // Mostrar notificação moderna
     this.notificationService.success('Produto adicionado ao carrinho!');
   }
 }
