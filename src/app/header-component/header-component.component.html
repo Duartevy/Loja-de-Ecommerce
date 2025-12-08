@@ -13,8 +13,13 @@
         <li class="nav-item">
           <span class="nav-link text-dark" 
                 (click)="goToCart()"
-                style="cursor: pointer; display: block; padding: 8px 16px;">
+                style="cursor: pointer; display: flex; align-items: center; padding: 8px 16px;">
             Carrinho
+            <span *ngIf="cartItemCount > 0" 
+                  class="badge bg-dark ms-1" 
+                  style="font-size: 0.7em;">
+              {{ cartItemCount }}
+            </span>
           </span>
         </li>
         <li class="nav-item">
