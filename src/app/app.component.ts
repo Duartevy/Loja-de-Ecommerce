@@ -66,6 +66,10 @@ export class AppComponent implements OnInit {
     return url.includes('/cadastrar-produto') || url.includes('/edit') || url.includes('/carrinho');
   }
 
+  navigateToProducts(): void {
+    this.router.navigate(['/produtos']);
+  }
+
   public isForm(): boolean {
     return this.isFormPage();
   }
