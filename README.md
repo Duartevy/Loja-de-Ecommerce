@@ -1,8 +1,8 @@
-## *🛒 Mini E-Commerce – Angular + Spring Boot*
+## *🛒 Mini E-Commerce Angular + Spring Boot*
 
-Aplicação de e-commerce desenvolvida em Angular 18 com CRUD de produtos, carrinho de compras persistente e layout responsivo.
+Aplicação de E-commerce desenvolvida em Angular 18 e Spring-boot 3.2 
 
-O backend foi implementado por mim utilizando Spring Boot 3.2.0.
+CRUD de produtos, carrinho de compras e layout responsivo.
 
 ## 🚀 Tecnologias Utilizadas
 
@@ -11,7 +11,7 @@ O backend foi implementado por mim utilizando Spring Boot 3.2.0.
 - TypeScript 5
 - Bootstrap 5
 - RxJS
-- LocalStorage (persistência do carrinho)
+- LocalStorage (persistência de produtos no carrinho)
 
 *Backend*
 - Spring Boot 3.2.0
@@ -150,6 +150,7 @@ src/app/
 ## 📑 Observações do Projeto
 
 O backend foi criado manualmente dentro do próprio projeto (não foi usada API externa).
+
 Toda lógica de armazenamento e chamadas HTTP ficou isolada em services, seguindo boas práticas de arquitetura.
 
 
